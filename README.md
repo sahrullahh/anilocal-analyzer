@@ -43,6 +43,7 @@ EP:START-END
 - `START` / `END` — timestamp dalam format `MM:SS`, `HH:MM:SS`, atau detik
 
 Contoh:
+
 ```
 1:01:30-03:05
 3:22:10-23:40
@@ -97,21 +98,21 @@ python anilocal_skip_analyzer_v4.py /path/to/anime \
 
 ## Semua Argumen
 
-| Argumen | Default | Keterangan |
-|---|---|---|
-| `folder` | *(wajib)* | Folder berisi file video |
-| `--output` | `./packs` | Folder output hasil |
-| `--intro-seed EP:START-END` | — | Seed intro (dapat diulang) |
-| `--outro-seed EP:START-END` | — | Seed outro (dapat diulang) |
-| `--seed-episode N` | — | Legacy: nomor episode seed |
-| `--intro START-END` | — | Legacy: interval intro |
-| `--outro START-END` | — | Legacy: interval outro |
-| `--threshold` | `0.85` | Batas similarity minimum (0.50–1.00) |
-| `--min-match-seconds` | auto | Minimum durasi run yang diterima (detik) |
-| `--gap-tolerance` | `4` | Jumlah step yang boleh tidak cocok dalam satu diagonal run |
-| `--outro-search-window` | `70` | Mulai cari outro dari persentase ini ke akhir |
-| `--debug-match` | off | Aktifkan debug breakdown per-seed |
-| `--no-notify` | off | Nonaktifkan notifikasi desktop |
+| Argumen                     | Default   | Keterangan                                                 |
+| --------------------------- | --------- | ---------------------------------------------------------- |
+| `folder`                    | _(wajib)_ | Folder berisi file video                                   |
+| `--output`                  | `./packs` | Folder output hasil                                        |
+| `--intro-seed EP:START-END` | —         | Seed intro (dapat diulang)                                 |
+| `--outro-seed EP:START-END` | —         | Seed outro (dapat diulang)                                 |
+| `--seed-episode N`          | —         | Legacy: nomor episode seed                                 |
+| `--intro START-END`         | —         | Legacy: interval intro                                     |
+| `--outro START-END`         | —         | Legacy: interval outro                                     |
+| `--threshold`               | `0.85`    | Batas similarity minimum (0.50–1.00)                       |
+| `--min-match-seconds`       | auto      | Minimum durasi run yang diterima (detik)                   |
+| `--gap-tolerance`           | `4`       | Jumlah step yang boleh tidak cocok dalam satu diagonal run |
+| `--outro-search-window`     | `70`      | Mulai cari outro dari persentase ini ke akhir              |
+| `--debug-match`             | off       | Aktifkan debug breakdown per-seed                          |
+| `--no-notify`               | off       | Nonaktifkan notifikasi desktop                             |
 
 ---
 
@@ -119,10 +120,10 @@ python anilocal_skip_analyzer_v4.py /path/to/anime \
 
 Semua file disimpan di folder `packs/` (atau folder yang ditentukan `--output`):
 
-| File | Keterangan |
-|---|---|
-| `{nama}.v4.skip.json` | Data skip pack utama (schema v4) |
-| `{nama}.v4.report.txt` | Laporan teks per episode |
+| File                         | Keterangan                                        |
+| ---------------------------- | ------------------------------------------------- |
+| `{nama}.v4.skip.json`        | Data skip pack utama (schema v4)                  |
+| `{nama}.v4.report.txt`       | Laporan teks per episode                          |
 | `{nama}.v4.debug_report.txt` | Laporan debug detail (hanya jika `--debug-match`) |
 
 ### Struktur JSON Output
@@ -180,13 +181,13 @@ Semua file disimpan di folder `packs/` (atau folder yang ditentukan `--output`):
 
 ### Threshold Confidence
 
-| avgSimilarity | Confidence | Label |
-|---|---|---|
-| ≥ 0.97 | 0.95 | high |
-| ≥ 0.93 | 0.90 | high |
-| ≥ 0.88 | 0.82 | high |
-| ≥ 0.80 | 0.72 | medium |
-| < 0.80 | 0.60 | low |
+| avgSimilarity | Confidence | Label  |
+| ------------- | ---------- | ------ |
+| ≥ 0.97        | 0.95       | high   |
+| ≥ 0.93        | 0.90       | high   |
+| ≥ 0.88        | 0.82       | high   |
+| ≥ 0.80        | 0.72       | medium |
+| < 0.80        | 0.60       | low    |
 
 - `avgSimilarity >= 0.95` → `reviewRequired: false` (auto-accept)
 - `confidence < 0.72` → `reviewRequired: true`
@@ -233,3 +234,8 @@ Total time     : 03:21
 - Gunakan `--debug-match` untuk mendiagnosis episode yang tidak terdeteksi
 - Turunkan `--threshold` (misal `0.78`) jika banyak episode ditolak dengan similarity mendekati threshold
 - Naikkan `--outro-search-window` jika outro episode sangat pendek
+
+## Future Plans
+
+Deteksi audio telah dipertimbangkan sebagai fitur eksperimental di masa mendatang.
+Konsep ini saat ini masih dalam penelitian dan mungkin berubah atau tidak pernah dirilis.
