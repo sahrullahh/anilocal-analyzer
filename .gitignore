@@ -1,0 +1,6 @@
+packs/
+versions/
+
+__pycache__/
+*.py[cod]
+*.pyo
